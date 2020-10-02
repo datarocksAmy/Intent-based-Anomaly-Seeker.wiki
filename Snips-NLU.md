@@ -1,7 +1,14 @@
 ## Overview
 This package already has a pre-trained/default NLU Engine. <br>
 To tailor to our needs, I parsed 80% of our input data ( data.json ) into YAML format with tagged entities for each query. <br>
+
+## Some Alteration
+YAML file follows a certain structure and has some preserved words such as "no" and "yes". <br>
+We have both of those cases as part of our "Intents". <br>
+So I added a "_" in front of those 2 intents to prevent parsing error. <br>
+I have also remove punctuations, replace certain characters into words `(% -> percent)` to avoid the same issue.
 <br>
+
 Yaml file will look like this for "taxes" intent:
 ```yaml
 ---
@@ -42,3 +49,8 @@ After CLI by snips-nlu generate-dataset, YAML intent + name + slots + utterances
 ```json
 ```
 This JSON file will be feed into default Snips NLU Engine and returned a customized Engine!
+
+## Generate Intent Name / Probability
+Original queries are passed through customized Snips NLU Engine we generated in the previous step to obtain 2 new info:
+- `Intent Name` : Predicted intent class
+- `Intent Probability` : Likelihood of the predicted intent class
