@@ -136,3 +136,7 @@ With the Snips NLU Engine, it thinks the intent should be - with probability:
 find_phone - 0.950931
 ```
 
+## Outliers, eh?
+Through the new predicted intent and probability, outliers are found by the following definition:
+- Original Intent Name not the same as the Predicted Intent -> Original tag misclassified. Predicted one might be more true.
+- Intent Probability -> Likelihood that Predicted Intent is correct. Threshold is set to **90%**.
