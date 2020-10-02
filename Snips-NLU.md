@@ -52,5 +52,26 @@ This JSON file will be feed into default Snips NLU Engine and returned a customi
 
 ## Generate Intent Name / Probability
 Original queries are passed through customized Snips NLU Engine we generated in the previous step to obtain 2 new info:
-- `Intent Name` : Predicted intent class
-- `Intent Probability` : Likelihood of the predicted intent class
+- `Intent Name`: Predicted intent class
+- `Intent Probability`: Likelihood of the predicted intent class
+
+<br>
+
+Idea here is to identify queries with different original intent and predicted intent class - since outliers will be tagged with an intent that is not meant to be.
+
+<br>
+
+Let's take this query for an example again:
+```
+find the outliers!
+```
+
+The original intent is:
+```
+translate
+```
+
+With the Snips NLU Engine, it thinks the intent should be - with probability:
+```
+find_phone - 0.950931
+```
