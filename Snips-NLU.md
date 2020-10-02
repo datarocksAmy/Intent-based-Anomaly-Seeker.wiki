@@ -38,6 +38,7 @@ snips-nlu generate-dataset en city.yaml searchFlight.yaml > dataset.json
 This will set the "train" data for customizing Snips NLU Engine.
 
 ## Fit Engine
-After CLI by snips-nlu generate-dataset, YAML intent, name, slots, utterances will turn into the beautiful JSON structure:
+After CLI by snips-nlu generate-dataset, YAML intent + name + slots + utterances will turn into the beautiful JSON structure:
 ```json
 ```
+This JSON file will be feed into default Snips NLU Engine and returned a customized Engine!
