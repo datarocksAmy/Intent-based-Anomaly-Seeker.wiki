@@ -2,7 +2,11 @@
 This package already has a pre-trained/default NLU Engine. <br>
 To tailor to our needs, I parsed 80% of our input data ( data.json ) into YAML format with tagged entities for each query. <br>
 
-## Some Alteration
+## Common Phrases
+Before adding customized terms into the NLU Engine, 80% of each intent is extracted through 4-gram to find the most common sentences.
+<br>
+
+## YAML Alteration
 YAML file follows a certain structure and has some preserved words such as "no" and "yes". <br>
 We have both of those cases as part of our "Intents". <br>
 So I added a "_" in front of those 2 intents to prevent parsing error. <br>
@@ -140,3 +144,35 @@ find_phone - 0.950931
 Through the new predicted intent and probability, outliers are found by the following definition:
 - _Original Intent Name not the same as the Predicted Intent_ -> Original tag misclassified. Predicted one might be more true.
 - _Intent Probability -> Likelihood that Predicted Intent is correct_. Threshold is set to **90%**.
+
+The engine still needs to be further tuned - there are decent amount of FP. <br>
+If intention has a close meaning to each other such as "what_is_your_name" v.s. "user_name", the engine will pick up on the second intent since it has a "name" keyword in it as well. <br>
+It's also likely caused by the ngram - 4 most common phrases within a sentence - that swing the engine to look for a different intent. <br>
+
+Part of the output looks something like this:
+```json
+{
+    ],
+    "what_are_your_hobbies": [
+        "any hobbies"
+    ],
+    "translate": [
+        "find the outliers!"
+    ],
+    "calculator": [
+        "can you multiply 45 by 23"
+    ],
+    "who_do_you_work_for": [
+        "who is your employeer",
+        "you work for who",
+        "your boss is who",
+        "are you now working for me",
+        "are you working for me",
+        "are you employed by me",
+        "who do you report to"
+    ],
+}
+```
+## Future Work
+- Improve intent YAML file with more precise entity tagging.
+- Add more natural language sentences.
