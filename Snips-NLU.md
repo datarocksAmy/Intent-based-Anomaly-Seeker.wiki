@@ -138,5 +138,5 @@ find_phone - 0.950931
 
 ## Outliers, eh?
 Through the new predicted intent and probability, outliers are found by the following definition:
-- Original Intent Name not the same as the Predicted Intent -> Original tag misclassified. Predicted one might be more true.
-- Intent Probability -> Likelihood that Predicted Intent is correct. Threshold is set to **90%**.
+- _Original Intent Name not the same as the Predicted Intent_ -> Original tag misclassified. Predicted one might be more true.
+- _Intent Probability -> Likelihood that Predicted Intent is correct_. Threshold is set to **90%**.
